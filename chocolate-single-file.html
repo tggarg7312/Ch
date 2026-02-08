@@ -1,0 +1,223 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>For Sushii ❤️</title>
+
+<link href="https://cdn.jsdelivr.net/npm/tailwindcss@2.2.19/dist/tailwind.min.css" rel="stylesheet">
+
+<style>
+body{
+margin:0;
+background:linear-gradient(135deg,#1a0a08,#000);
+color:white;
+font-family:Georgia,serif;
+overflow:hidden;
+}
+
+.glass{
+backdrop-filter:blur(10px);
+background:rgba(255,255,255,0.05);
+border:1px solid rgba(255,255,255,0.08);
+}
+
+.gold{
+background:linear-gradient(120deg,#ffd89b,#fff5cc,#ffd89b);
+-webkit-background-clip:text;
+color:transparent;
+animation:shine 4s linear infinite;
+background-size:200% auto;
+}
+
+@keyframes shine{
+to{background-position:200% center;}
+}
+
+.heart{
+position:absolute;
+color:#ff6b81;
+animation:float 8s linear infinite;
+}
+
+@keyframes float{
+from{transform:translateY(100vh);opacity:0;}
+50%{opacity:1;}
+to{transform:translateY(-120vh);opacity:0;}
+}
+
+button{
+transition:.3s;
+}
+
+button:active{
+transform:scale(.9);
+}
+</style>
+</head>
+
+<body>
+
+<div id="app"></div>
+
+<script>
+
+const app=document.getElementById("app");
+
+function gate(){
+
+app.innerHTML=`
+<div class="h-screen flex items-center justify-center">
+<div class="glass p-10 rounded-3xl text-center shadow-2xl relative">
+
+<h1 class="text-5xl mb-10 gold">
+Should we continue, Sushii?
+</h1>
+
+<div class="relative h-40">
+
+<button id="yes"
+class="px-10 py-4 rounded-full text-lg font-semibold bg-yellow-600 shadow-lg">
+YES 🍫
+</button>
+
+<button id="no"
+class="absolute px-8 py-3 rounded-full bg-gray-800">
+NO 😈
+</button>
+
+</div>
+</div>
+</div>
+`;
+
+const no=document.getElementById("no");
+const yes=document.getElementById("yes");
+
+let scale=1;
+
+function moveNo(){
+const top=Math.random()*70;
+const left=Math.random()*70;
+no.style.top=top+"%";
+no.style.left=left+"%";
+scale+=.1;
+yes.style.transform=`scale(${scale})`;
+yes.style.boxShadow="0 0 30px rgba(255,200,120,.8)";
+}
+
+no.addEventListener("mouseenter",moveNo);
+no.addEventListener("touchstart",moveNo);
+
+yes.onclick=password;
+
+}
+
+function password(){
+
+app.innerHTML=`
+<div class="h-screen flex items-center justify-center">
+
+<div class="glass p-10 rounded-3xl text-center w-80">
+
+<h2 class="text-4xl mb-4 gold">Private Access</h2>
+<p class="mb-6 text-gray-300">Hint: our special year</p>
+
+<input id="pass"
+type="password"
+placeholder="Enter password"
+class="w-full p-3 rounded-xl bg-black bg-opacity-40 border border-gray-700 text-center mb-4"/>
+
+<button id="unlock"
+class="px-8 py-3 rounded-full bg-yellow-600 font-semibold">
+Unlock 🍫
+</button>
+
+<p id="error" class="text-red-400 mt-4"></p>
+
+</div>
+</div>
+`;
+
+document.getElementById("unlock").onclick=()=>{
+const val=document.getElementById("pass").value;
+if(val==="2023"){
+chocolate();
+}else{
+document.getElementById("error").innerText="Wrong password... try our special year ❤️";
+}
+}
+
+}
+
+function chocolate(){
+
+let hearts="";
+
+for(let i=0;i<20;i++){
+hearts+=`<div class="heart" style="left:${Math.random()*100}%">❤️</div>`;
+}
+
+app.innerHTML=`
+${hearts}
+
+<div class="h-screen flex flex-col items-center justify-center text-center">
+
+<div id="bar"
+class="grid grid-cols-4 gap-3 bg-[#3b221d] p-5 rounded-2xl shadow-2xl">
+</div>
+
+<div id="name" class="flex mt-16 text-6xl font-semibold gold"></div>
+
+<p class="mt-6 text-xl text-gray-300">
+Happy Chocolate Day 🍫 — Life is infinitely sweeter with you.
+</p>
+
+</div>
+`;
+
+const bar=document.getElementById("bar");
+
+for(let i=0;i<8;i++){
+const cube=document.createElement("div");
+cube.className="w-16 h-16 rounded-lg bg-gradient-to-br from-[#6b3e34] to-[#2a1512]";
+cube.style.opacity=0;
+cube.style.transform="translateY(40px)";
+cube.style.transition=".6s";
+
+setTimeout(()=>{
+cube.style.opacity=1;
+cube.style.transform="translateY(0)";
+},300+i*120);
+
+bar.appendChild(cube);
+}
+
+const name="Sushii";
+const nameDiv=document.getElementById("name");
+
+[...name].forEach((letter,i)=>{
+const span=document.createElement("span");
+span.innerText=letter;
+span.style.opacity=0;
+span.style.transform="translateY(120px) rotate(20deg)";
+span.style.margin="0 4px";
+span.style.transition=".6s";
+
+setTimeout(()=>{
+span.style.opacity=1;
+span.style.transform="translateY(0) rotate(0)";
+},1800+i*250);
+
+nameDiv.appendChild(span);
+});
+
+}
+
+gate();
+
+</script>
+
+</body>
+</html>
